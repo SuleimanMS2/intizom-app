@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intizom-mcp"
+version = "0.1.0"
+description = "Intizom ilovasi uchun lokal MCP (stdio -> Streamable HTTP) ko'prik"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+intizom-mcp = "intizom_mcp:main"
+
+[tool.setuptools]
+py-modules = ["intizom_mcp"]

@@ -1,0 +1,36 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.env
+backend/*.db
+
+# Node
+web/node_modules/
+web/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Mobil
+web/.env.mobile
+web/android/app/build/
+web/android/.gradle/
+web/ios/App/Pods/
+
+# Yig'ilgan APK
+apk/
+
+# Docker Compose sozlamalari (parollar)
+/.env
+/backups/
+
+# Admin kirish ma'lumotlari (CLI yaratadi)
+backend/admin-credentials.txt
+
+# Claude Code sozlamalari (lokal)
+.claude/

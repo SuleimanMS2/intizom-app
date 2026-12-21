@@ -1,0 +1,14 @@
+apk/
+mobile/
+docs/
+backend/.venv/
+backend/tests/
+backend/*.db
+backend/.env
+web/node_modules/
+web/dist/
+web/android/
+web/ios/
+**/__pycache__/
+.env
+.claude/

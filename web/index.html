@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Intizom — kunlik reja va atom odatlar uchun ilova" />
+    <meta name="theme-color" content="#131917" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Intizom — kunlik reja va odatlar</title>
+    <script>
+      // Sahifa chizilishidan oldin mavzuni qo'llash (oq chaqnashning oldini oladi)
+      try {
+        var t = localStorage.getItem('intizom-theme')
+        // Standart — qorong'i; foydalanuvchi o'zi yorug'ni tanlagan bo'lsa, o'sha saqlanadi
+        if (t !== 'light') document.documentElement.classList.add('dark')
+      } catch (e) {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+# Intizom: PostgreSQL + FastAPI + Vue (nginx)
+#
+# Ishga tushirish:   docker compose up -d --build
+# To'xtatish:        docker compose down        (ma'lumotlar saqlanadi)
+# DIQQAT:            docker compose down -v     — bazani ham O'CHIRADI, ishlatmang!
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-intizom}
+      POSTGRES_USER: ${POSTGRES_USER:-intizom}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env faylida POSTGRES_PASSWORD yozing}
+      TZ: Asia/Tashkent
+    volumes:
+      # Ma'lumotlar konteynerdan tashqarida — "down" qilinsa ham saqlanadi
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # Port tashqariga ochilmaydi (faqat ichki tarmoq). Kompyuterdan ulanish
+    # kerak bo'lsa: SSH tunnel orqali yoki quyidagini vaqtincha yoqing:
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-intizom}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-intizom}
+      SECRET_KEY: ${SECRET_KEY:?.env faylida SECRET_KEY yozing}
+      TZ: Asia/Tashkent
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-80}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

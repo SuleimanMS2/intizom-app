@@ -1,0 +1,568 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Rang tizimi — "tinch bog'" palitrasi.
+  Iliq qog'oz foni, yumshoq adaçayı (sage) yashil asosiy rang va o'rik rangli urg'u.
+  Past to'yinganlik va sof qora/oq bo'lmagan kontrast ko'zni charchatmaydi.
+*/
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #f0ede6;
+  --ink: #2b3230;
+  --muted: #6b7571;
+  --line: #e6e2d9;
+  --primary: #4f8a73;
+  --primary-strong: #3f7360;
+  --primary-soft: #e3efe9;
+  --on-primary: #ffffff;
+  --accent: #e39b6b;
+  --accent-ink: #a95c33;
+  --accent-soft: #fbebdd;
+  --danger: #c25b4e;
+  --danger-soft: #f8e4e0;
+  /* Moliya: daromad va xarajat ranglari */
+  --fin-in: #4f8a73;
+  --fin-out: #d9765f;
+  --shadow-sm: 0 1px 2px rgb(43 50 48 / 0.04), 0 4px 16px rgb(43 50 48 / 0.05);
+  --shadow-lg: 0 10px 40px rgb(43 50 48 / 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #131917;
+  --surface: #1a2220;
+  --surface-2: #222c29;
+  --ink: #e4eae7;
+  --muted: #93a19b;
+  --line: #2b3733;
+  --primary: #6fb396;
+  --primary-strong: #86c4a8;
+  --primary-soft: #1f3a30;
+  --on-primary: #0f1a15;
+  --accent: #eea779;
+  --accent-ink: #f2b68e;
+  --accent-soft: #3a2a20;
+  --danger: #e08376;
+  --danger-soft: #3b2420;
+  --fin-in: #6fb396;
+  --fin-out: #ec8e77;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-lg: 0 10px 40px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+/*
+  "Brend" sahifalar (landing, kirish): rangli nurli fon va gradient chetli kartalar.
+  Qorong'i rejimda fon chuqurroq, kartalar shishasimon.
+*/
+.brand {
+  --glass: color-mix(in oklab, var(--surface) 82%, transparent);
+  --card-bg: var(--surface);
+  --card-edge: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--primary) 30%, var(--line)),
+    var(--line) 35%,
+    var(--line) 65%,
+    color-mix(in oklab, var(--accent) 30%, var(--line))
+  );
+  --aurora-1: color-mix(in oklab, var(--primary) 26%, transparent);
+  --aurora-2: color-mix(in oklab, var(--accent) 20%, transparent);
+  --aurora-3: color-mix(in oklab, #9c8cc8 16%, transparent);
+  isolation: isolate;
+}
+.dark .brand {
+  --bg: #0a100f;
+  --surface: #111a18;
+  --surface-2: #19241f;
+  --line: #22302b;
+  --muted: #9aaaa3;
+  --glass: rgb(17 26 24 / 0.6);
+  --card-bg: linear-gradient(165deg, rgb(26 38 34 / 0.78), rgb(14 21 19 / 0.78));
+  --card-edge: linear-gradient(
+    160deg,
+    rgb(111 179 150 / 0.45),
+    rgb(255 255 255 / 0.06) 32%,
+    rgb(255 255 255 / 0.03) 64%,
+    rgb(156 140 200 / 0.38)
+  );
+  --aurora-1: rgb(64 168 132 / 0.3);
+  --aurora-2: rgb(130 110 210 / 0.26);
+  --aurora-3: rgb(230 150 100 / 0.16);
+  --shadow-sm: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  --shadow-lg: 0 24px 60px -18px rgb(0 0 0 / 0.75);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-float: var(--shadow-lg);
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::selection {
+    background: var(--primary-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  input[type='time']::-webkit-calendar-picker-indicator {
+    opacity: 0.5;
+    cursor: pointer;
+  }
+  .dark input[type='time']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.15s, transform 0.1s, opacity 0.15s, box-shadow 0.15s;
+  user-select: none;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--primary) 30%, transparent);
+  &:hover:not(:disabled) {
+    background: var(--primary-strong);
+  }
+}
+
+@utility btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  &:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+}
+
+@utility btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--primary-soft) 80%, var(--primary));
+  }
+}
+
+@utility icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.875rem;
+  color: var(--muted);
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+  &:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+}
+
+/* Odat rangi: elementga style="--c: #hex" beriladi */
+@utility tint-soft {
+  background-color: color-mix(in oklab, var(--c) 13%, var(--surface));
+}
+@utility tint-softer {
+  background-color: color-mix(in oklab, var(--c) 7%, var(--surface));
+}
+@utility tint-solid {
+  background-color: var(--c);
+}
+@utility tint-border {
+  border-color: color-mix(in oklab, var(--c) 55%, var(--line));
+}
+@utility tint-text {
+  color: color-mix(in oklab, var(--c) 70%, var(--ink));
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Animatsiyalar */
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-pop {
+  animation: pop 0.38s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.4s ease both;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.page-enter-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.sheet-enter-active,
+.sheet-leave-active {
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease;
+}
+.sheet-enter-from,
+.sheet-leave-to {
+  transform: translateY(100%);
+}
+@media (min-width: 640px) {
+  .sheet-enter-from,
+  .sheet-leave-to {
+    transform: translateY(12px) scale(0.97);
+    opacity: 0;
+  }
+}
+
+.list-move,
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.3s ease;
+}
+.list-enter-from,
+.list-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.list-leave-active {
+  position: absolute;
+  width: 100%;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.25s ease;
+}
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Qoralama muharriri (TipTap) ---------- */
+.note-content {
+  outline: none;
+  min-height: 45vh;
+  line-height: 1.65;
+  color: var(--ink);
+  word-break: break-word;
+}
+.note-content > * + * {
+  margin-top: 0.6em;
+}
+.note-content h1,
+.note-content h2,
+.note-content h3 {
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 1.1em;
+}
+.note-content h1 {
+  font-size: 1.6em;
+}
+.note-content h2 {
+  font-size: 1.32em;
+}
+.note-content h3 {
+  font-size: 1.12em;
+}
+.note-content > :first-child {
+  margin-top: 0;
+}
+.note-content ul,
+.note-content ol {
+  padding-left: 1.4em;
+}
+.note-content ul {
+  list-style: disc;
+}
+.note-content ol {
+  list-style: decimal;
+}
+.note-content li > p {
+  margin: 0;
+}
+.note-content li + li {
+  margin-top: 0.2em;
+}
+.note-content blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1em;
+  color: var(--muted);
+  font-style: italic;
+}
+.note-content hr {
+  border: none;
+  border-top: 2px dashed var(--line);
+  margin: 1.4em 0;
+}
+.note-content code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+  border-radius: 0.35em;
+  padding: 0.1em 0.35em;
+}
+.note-content pre {
+  background: color-mix(in oklab, var(--ink) 7%, transparent);
+  border-radius: 0.75rem;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+}
+.note-content pre code {
+  background: none;
+  padding: 0;
+}
+.note-content mark {
+  border-radius: 0.25em;
+  padding: 0.05em 0.15em;
+  color: inherit;
+}
+.note-content a {
+  color: var(--primary-strong);
+  text-decoration: underline;
+}
+
+/* Belgilanadigan ro'yxat (bozor, dorilar) */
+.note-content ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.1em;
+}
+.note-content ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+}
+.note-content ul[data-type='taskList'] li > label {
+  flex-shrink: 0;
+  margin-top: 0.22em;
+  user-select: none;
+}
+.note-content ul[data-type='taskList'] li > div {
+  flex: 1;
+  min-width: 0;
+}
+.note-content ul[data-type='taskList'] input[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  border: 2px solid color-mix(in oklab, var(--muted) 70%, transparent);
+  border-radius: 0.35em;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.note-content ul[data-type='taskList'] input[type='checkbox']:hover {
+  border-color: var(--primary);
+}
+.note-content ul[data-type='taskList'] input[type='checkbox']:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.note-content ul[data-type='taskList'] input[type='checkbox']:checked::after {
+  content: '';
+  width: 0.32em;
+  height: 0.6em;
+  margin-top: -0.12em;
+  border: solid var(--on-primary);
+  border-width: 0 0.14em 0.14em 0;
+  transform: rotate(45deg);
+}
+.note-content ul[data-type='taskList'] li[data-checked='true'] > div {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+.note-content ul[data-type='taskList'] ul[data-type='taskList'] {
+  margin-top: 0.2em;
+}
+
+/* Bo'sh qayddagi yordamchi matn */
+.note-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: color-mix(in oklab, var(--muted) 75%, transparent);
+}
+
+/* iPhone "kesigi" va status bar ostida matn qolmasin (oddiy brauzerda 0) */
+body {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Kartalar ↔ ro'yxat o'tishidagi "arvoh" bloklar (lib/morph.ts) */
+.morph-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.morph-layer.is-leaving {
+  opacity: 0;
+}
+.morph-ghost {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.9rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--c);
+}
+.morph-ghost-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  background: color-mix(in oklab, var(--c) 15%, var(--surface));
+}
+.morph-ghost-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Ko'rinish almashayotganda haqiqiy kontent yashirin turadi, keyin yumshoq paydo bo'ladi */
+.morph-stage {
+  transition: opacity 0.35s ease;
+}
+.morph-stage.is-morphing {
+  opacity: 0;
+  transition: none;
+}
